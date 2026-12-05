@@ -4,8 +4,8 @@ import { CafeStatus } from '../../types';
 let serverClosedOverride: boolean | null = null;
 
 /**
- * Calculates current status of the cafe based on server-side Iran business hours
- * (Sat-Wed 8:00-23:00, Thu 8:00-24:00, Fri 10:00-23:00) and any manual administrative overrides in the system.
+ * Calculates current status of the cafe based on server-side business hours
+ * (Every day 10:00-22:00) and any manual administrative overrides in the system.
  */
 function calculateStatus(): CafeStatus {
   const now = new Date();
@@ -13,7 +13,7 @@ function calculateStatus(): CafeStatus {
   // Iran time is UTC + 3.5 hours
   const utcHours = now.getUTCHours();
   const utcMinutes = now.getUTCMinutes();
-  const utcDay = now.getUTCDay(); // 0: Sunday, 1: Monday, ... 6: Saturday
+  const utcDay = now.getUTCDay();
 
   let localMinutes = utcMinutes + 30;
   let localHours = utcHours + 3;
@@ -32,22 +32,11 @@ function calculateStatus(): CafeStatus {
   if (serverClosedOverride !== null) {
     isClosed = serverClosedOverride;
   } else {
-    if (localDay === 5) { // Friday
-      isClosed = localHours < 10 || localHours >= 23;
-    } else if (localDay === 4) { // Thursday
-      isClosed = localHours < 8 || localHours >= 24;
-    } else { // Sat-wed etc
-      isClosed = localHours < 8 || localHours >= 23;
-    }
+    // 10:00 to 22:00 every day
+    isClosed = localHours < 10 || localHours >= 22;
   }
 
-  // Work out working hours label
-  let workingHoursText = 'شنبه تا چهارشنبه: ۸:۰۰ الی ۲۳:۰۰';
-  if (localDay === 5) {
-    workingHoursText = 'جمعه‌ها: ۱۰:۰۰ الی ۲۳:۰۰';
-  } else if (localDay === 4) {
-    workingHoursText = 'پنجشنبه‌ها: ۸:۰۰ الی ۲۴:۰۰';
-  }
+  const workingHoursText = 'همه روزهای هفته: ۱۰:۰۰ الی ۲۲:۰۰';
 
   return {
     isClosed,
@@ -63,7 +52,7 @@ export const getCafeStatusApi = async (): Promise<CafeStatus> => {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve(calculateStatus());
-    }, 150); // Minor network latency simulator
+    }, 150);
   });
 };
 

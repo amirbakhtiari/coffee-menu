@@ -21,12 +21,12 @@ export const SEO: React.FC<SEOProps> = ({
   robots = 'index, follow',
   schemaJson,
 }) => {
-  const currentUrl = canonicalUrl || (typeof window !== 'undefined' ? window.location.href : 'https://abracafe.ir');
+  const currentUrl = canonicalUrl || (typeof window !== 'undefined' ? window.location.href : 'https://arsia.coffee');
   const fullImageUrl = ogImage.startsWith('http')
     ? ogImage
     : typeof window !== 'undefined'
     ? `${window.location.origin}${ogImage}`
-    : `https://abracafe.ir${ogImage}`;
+    : `https://arsia.coffee${ogImage}`;
 
   useEffect(() => {
     // بروزرسانی عنوان تب و عنوان مرورگر برای موتورهای جستجو
@@ -55,7 +55,7 @@ export const SEO: React.FC<SEOProps> = ({
     setMetaTag('property', 'og:type', ogType);
     setMetaTag('property', 'og:url', currentUrl);
     setMetaTag('property', 'og:image', fullImageUrl);
-    setMetaTag('property', 'og:site_name', 'کافه لند');
+    setMetaTag('property', 'og:site_name', 'کافه آرسیا');
     setMetaTag('property', 'og:locale', 'fa_IR');
 
     // تگ‌های توییتر / X

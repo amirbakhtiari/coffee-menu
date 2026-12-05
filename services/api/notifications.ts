@@ -41,7 +41,7 @@ export const fetchNotifications = async (): Promise<NotificationItem[]> => {
     { 
       id: 4, 
       type: 'system',
-      title: 'به کافه لند خوش آمدید', 
+      title: 'به کافه آرسیا خوش آمدید', 
       desc: 'با هر سفارش در باشگاه مشتریان امتیاز کسب کنید و از جوایز ویژه بهره‌مند شوید.', 
       time: '۳ روز پیش', 
       read: true 

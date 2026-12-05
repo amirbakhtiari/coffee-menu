@@ -50,7 +50,7 @@ export const BookingConfirmModal: React.FC<BookingConfirmModalProps> = ({
             </h3>
 
             <p className="text-gray-500 dark:text-gray-400 text-[11px] leading-relaxed max-w-[280px] mb-6 font-semibold">
-              آیا از مطالعه دقیق شرایط و پذیرش تمامی قوانین رزرو موفت کافه لند اطمینان کامل دارید؟ با ادامه فرآیند، وارد مرحله تنظیم زمان‌بندی حضور خواهید شد.
+              آیا از مطالعه دقیق شرایط و پذیرش تمامی قوانین رزرو موفت کافه آرسیا اطمینان کامل دارید؟ با ادامه فرآیند، وارد مرحله تنظیم زمان‌بندی حضور خواهید شد.
             </p>
 
             {/* Little warning reminder Box */}

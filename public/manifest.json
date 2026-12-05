@@ -1,9 +1,8 @@
-
 {
-  "id": "com.cafeland.app",
-  "name": "کافه لند - منوی هوشمند",
-  "short_name": "کافه لند",
-  "description": "تجربه مدرن سفارش آنلاین در کافه لند",
+  "id": "com.cafearsia.app",
+  "name": "کافه آرسیا - منوی هوشمند",
+  "short_name": "کافه آرسیا",
+  "description": "تجربه مدرن سفارش آنلاین در کافه آرسیا کرج",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

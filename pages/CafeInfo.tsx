@@ -9,22 +9,21 @@ import {
   Wifi,
   Compass,
   Laptop,
-  Check,
   Share2,
   ArrowUpLeft
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import PageTransition from '../components/PageTransition';
-import AppBar from '../components/AppBar';
-import SEO from '../components/SEO';
-import { useNotificationStore } from '../store/useNotificationStore';
-import { useCafeStatus } from '../hooks/api/useCafeApi';
-import { useTranslation } from '../store/useLanguageStore';
+import PageTransition from '@/components/PageTransition';
+import AppBar from '@/components/AppBar';
+import SEO from '@/components/SEO';
+import { useNotificationStore } from '@/store/useNotificationStore';
+import { useCafeStatus } from '@/hooks/api/useCafeApi';
+import { useTranslation } from '@/store/useLanguageStore';
 
 const CafeInfo: React.FC = () => {
   const navigate = useNavigate();
   const { success } = useNotificationStore();
-  const { t, isRTL, dir } = useTranslation();
+  const { t, dir } = useTranslation();
   
   const { data: cafeStatus } = useCafeStatus();
   const isClosed = cafeStatus?.isClosed || false;
@@ -32,29 +31,29 @@ const CafeInfo: React.FC = () => {
   const cafeStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'CafeOrCoffeeShop',
-    '@id': 'https://abracafe.ir/#cafe',
+    '@id': 'https://arsia.coffee/#cafe',
     name: t('app_name'),
-    alternateName: ['Caffe Land', 'Café Land'],
-    image: ['https://abracafe.ir/cafe-hero.png'],
-    telephone: '+98-21-88887766',
-    url: 'https://abracafe.ir/cafe-info',
+    alternateName: ['Café Arsia', 'کافه آرسیا'],
+    image: ['https://arsia.coffee/cafe-hero.png'],
+    telephone: '+98-26-34475533',
+    url: 'https://arsia.coffee/cafe-info',
     priceRange: '$$',
     servesCuisine: ['Specialty Coffee', 'Espresso Bar', 'Artisanal Desserts'],
     description: t('about_cafe_desc'),
     address: {
       '@type': 'PostalAddress',
       streetAddress: t('location_desc'),
-      addressLocality: 'Tehran',
-      addressRegion: 'Tehran',
-      postalCode: '19697',
+      addressLocality: 'Karaj',
+      addressRegion: 'Alborz',
+      postalCode: '31498',
       addressCountry: 'IR',
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 35.759022,
-      longitude: 51.405527,
+      latitude: 35.8272254,
+      longitude: 50.9758073,
     },
-    hasMap: 'https://maps.google.com/?q=35.759022,51.405527',
+    hasMap: 'https://maps.google.com/?q=35.8272254,50.9758073',
   };
 
   const openingHours = [
@@ -64,7 +63,7 @@ const CafeInfo: React.FC = () => {
     { day: t('tuesday'), hours: t('hours_weekday'), isToday: true },
     { day: t('wednesday'), hours: t('hours_weekday'), isToday: false },
     { day: t('thursday'), hours: t('hours_weekday'), isToday: false },
-    { day: t('friday'), hours: t('hours_weekend'), isToday: false },
+    { day: t('friday'), hours: t('hours_weekday'), isToday: false },
   ];
 
   const amenities = [
@@ -88,13 +87,13 @@ const CafeInfo: React.FC = () => {
 
   return (
     <PageTransition>
-      <SEO
+      <SEO 
         title={`${t('cafe_info_title')} | ${t('app_name')}`}
         description={t('about_cafe_desc')}
-        keywords="کافه لند, Cafe Land, Specialty Coffee, Tehran Cafe"
+        keywords="کافه آرسیا, Café Arsia, Specialty Coffee, Karaj Cafe, کرج میدان سپاه"
         ogType="restaurant"
         ogImage="/cafe-hero.png"
-        canonicalUrl={typeof window !== 'undefined' ? `${window.location.origin}/cafe-info` : 'https://abracafe.ir/cafe-info'}
+        canonicalUrl={typeof window !== 'undefined' ? `${window.location.origin}/cafe-info` : 'https://arsia.coffee/cafe-info'}
         schemaJson={cafeStructuredData}
       />
       <div className="px-6 pb-6 min-h-screen bg-light-gray dark:bg-dark text-start transition-colors" dir={dir}>
@@ -134,12 +133,12 @@ const CafeInfo: React.FC = () => {
             
             {/* Cafe Open / Close Dynamic Badge */}
             {isClosed ? (
-              <div className="absolute top-4 end-4 bg-amber-500/10 backdrop-blur-md border border-amber-500/30 text-amber-600 dark:text-amber-400 text-[10px] font-black px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
+              <div className="absolute top-4 end-4 bg-amber-500/15 backdrop-blur-md border border-amber-500/30 text-amber-600 dark:text-amber-400 text-[10px] font-black px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
                 <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></span>
                 <span>{t('closed_now')}</span>
               </div>
             ) : (
-              <div className="absolute top-4 end-4 bg-green-500/10 backdrop-blur-md border border-green-500/30 text-green-600 dark:text-green-400 text-[10px] font-black px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
+              <div className="absolute top-4 end-4 bg-green-500/15 backdrop-blur-md border border-green-500/30 text-green-600 dark:text-green-400 text-[10px] font-black px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
                 <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
                 <span>{t('open_now')}</span>
               </div>
@@ -172,7 +171,7 @@ const CafeInfo: React.FC = () => {
           <div className="grid grid-cols-2 gap-3">
             {/* Direct Call Button */}
             <motion.a 
-              href="tel:02188887766"
+              href="tel:02634475533"
               whileTap={{ scale: 0.97 }}
               className="bg-white dark:bg-white/5 p-4 rounded-2xl border border-gray-100 dark:border-white/5 flex items-center gap-3 transition-all duration-300 text-start shadow-sm hover:border-primary/30"
             >
@@ -181,13 +180,13 @@ const CafeInfo: React.FC = () => {
               </div>
               <div className="min-w-0">
                 <span className="text-[9px] text-muted dark:text-white/40 font-bold block mb-0.5">{t('btn_call_cafe')}</span>
-                <p className="text-xs font-black text-dark dark:text-white font-mono leading-none" dir="ltr">021-88887766</p>
+                <p className="text-xs font-black text-dark dark:text-white font-mono leading-none" dir="ltr">026-34475533</p>
               </div>
             </motion.a>
 
             {/* Official Instagram Button */}
             <motion.a 
-              href="https://instagram.com/caffeland.cafe"
+              href="https://instagram.com/arsia.coffee"
               target="_blank"
               rel="noreferrer"
               whileTap={{ scale: 0.97 }}
@@ -198,7 +197,7 @@ const CafeInfo: React.FC = () => {
               </div>
               <div className="min-w-0">
                 <span className="text-[9px] text-muted dark:text-white/40 font-bold block mb-0.5">Instagram</span>
-                <p className="text-xs font-black text-dark dark:text-white leading-none font-mono" dir="ltr">@caffeland</p>
+                <p className="text-xs font-black text-dark dark:text-white leading-none font-mono" dir="ltr">@arsia.coffee</p>
               </div>
             </motion.a>
           </div>
@@ -219,7 +218,7 @@ const CafeInfo: React.FC = () => {
             {/* Embedded maps iframe inside frame */}
             <div className="h-44 relative rounded-[24px] overflow-hidden group border border-gray-50 dark:border-white/5">
               <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3238.1678170251786!2d51.40552731526012!3d35.75902198017586!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDQ1JzMyLjUiTiA1McKwMjQnMjcuOSJF!5e0!3m2!1sen!2sir!4v1652361234567!5m2!1sen!2sir" 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3238.5!2d50.9758073!3d35.8272254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsCBzdCI!5e0!3m2!1sen!2sir!4v1652361234567!5m2!1sen!2sir" 
                 className="w-full h-full grayscale opacity-80 dark:opacity-60 dark:invert contrast-[1.1] transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-100 group-hover:dark:opacity-90"
                 style={{ border: 0 }} 
                 allowFullScreen={true} 
@@ -230,7 +229,7 @@ const CafeInfo: React.FC = () => {
               
               {/* Maps navigation triggers */}
               <a 
-                href="https://maps.google.com/?q=35.759022,51.405527"
+                href="https://maps.google.com/?q=35.8272254,50.9758073"
                 target="_blank"
                 rel="noreferrer"
                 className="absolute bottom-3 start-3 px-4 py-2 bg-white dark:bg-dark border border-gray-100 dark:border-white/10 rounded-2xl flex items-center gap-1.5 text-xs font-black text-primary shadow-lg hover:scale-105 active:scale-95 transition-all"
@@ -249,11 +248,10 @@ const CafeInfo: React.FC = () => {
               </div>
               <h3 className="font-black text-sm text-dark dark:text-white">{t('working_hours_title')}</h3>
             </div>
-
             <div className="space-y-3.5 mt-1">
               {openingHours.map((item, idx) => (
                 <div 
-                  key={idx} 
+                  key={idx}
                   className={`flex items-center justify-between px-3 py-2 rounded-xl transition-all ${
                     item.isToday 
                       ? 'bg-primary/10 dark:bg-primary/20 border-s-4 border-primary shadow-sm' 
@@ -287,15 +285,16 @@ const CafeInfo: React.FC = () => {
               {t('app_name')} v1.0.1
             </span>
             <a 
-              href="https://abracafe.ir" 
+              href="https://arsia.coffee" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="text-[11px] font-extrabold text-primary hover:text-primary/80 transition-all flex items-center gap-0.5"
             >
-              <span>Powered by AbraCafe</span>
+              <span>Powered by Cafe Arsia</span>
               <ArrowUpLeft size={10} className="stroke-[2.5]" />
             </a>
           </div>
+
         </div>
       </div>
     </PageTransition>
