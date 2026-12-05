@@ -1,13 +1,11 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, ArrowLeft, Coffee } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { useCafeStore } from '../store/useCafeStore';
 import { useCafeStatus } from '../hooks/api/useCafeApi';
 import { useTranslation } from '../store/useLanguageStore';
 
 export const CafeClosedModal: React.FC = () => {
-  const navigate = useNavigate();
   const { isModalOpen, setModalOpen } = useCafeStore();
   const { data: cafeStatus } = useCafeStatus();
   const { t, dir } = useTranslation();
@@ -59,21 +57,20 @@ export const CafeClosedModal: React.FC = () => {
                 <span className="text-xs font-extrabold">برنامه زمان‌بندی امروز کافه</span>
               </div>
               <div className="text-[11px] font-bold text-gray-500 dark:text-white/40 pr-6">
-                {cafeStatus?.workingHoursText || 'شنبه تا چهارشنبه: ۸:۰۰ الی ۲۳:۰۰'}
+                {cafeStatus?.workingHoursText || 'همه روزهای هفته: ۱۰:۰۰ الی ۲۲:۰۰'}
               </div>
-              <div className="flex items-center gap-1.5 text-[9px] text-emerald-600 dark:text-emerald-400 font-extrabold pr-6">
-                <span className="w-1 h-1 bg-emerald-500 rounded-full"></span>
-                <span>بخش پذیرش و رزرواسیون سالن فعال است</span>
+              <div className="flex items-center gap-1.5 text-[9px] text-amber-600 dark:text-amber-400 font-extrabold pr-6">
+                <span className="w-1 h-1 bg-amber-500 rounded-full"></span>
+                <span>امکان مشاهده و رزرو آنلاین میز در حال حاضر غیرفعال است</span>
               </div>
             </div>
 
-            {/* Primary Reserve Table Button */}
+            {/* Disabled Reserve/View Table Button */}
             <button
-              onClick={() => {
-                setModalOpen(false);
-                navigate('/tables');
-              }}
-              className="w-full py-4 bg-primary text-white font-black text-xs rounded-2xl shadow-lg shadow-primary/20 hover:shadow-primary/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 mb-3"
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="w-full py-4 bg-gray-100 dark:bg-white/5 border border-gray-200/70 dark:border-white/5 text-gray-400 dark:text-white/30 font-black text-xs rounded-2xl flex items-center justify-center gap-2 mb-3 cursor-not-allowed opacity-70 select-none"
             >
               <span>مشاهده و رزرو آنلاین میز</span>
               <ArrowLeft size={14} strokeWidth={2.5} />
@@ -81,8 +78,9 @@ export const CafeClosedModal: React.FC = () => {
 
             {/* Cancel/Browse Menu without ordering */}
             <button
+              type="button"
               onClick={() => setModalOpen(false)}
-              className="w-full py-3 bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5 text-gray-500 dark:text-white/40 font-bold text-xs rounded-2xl hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+              className="w-full py-3.5 bg-primary text-white font-black text-xs rounded-2xl shadow-lg shadow-primary/20 hover:shadow-primary/30 active:scale-[0.98] transition-all cursor-pointer"
             >
               صرفاً مشاهده گالری منو
             </button>

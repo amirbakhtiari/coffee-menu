@@ -56,14 +56,41 @@ const CafeInfo: React.FC = () => {
     hasMap: 'https://maps.google.com/?q=35.8272254,50.9758073',
   };
 
+  const getCurrentDayOfWeek = (): number => {
+    try {
+      const weekday = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Tehran',
+        weekday: 'short',
+      }).format(new Date());
+      const weekdayMap: Record<string, number> = {
+        Sun: 0,
+        Mon: 1,
+        Tue: 2,
+        Wed: 3,
+        Thu: 4,
+        Fri: 5,
+        Sat: 6,
+      };
+      if (weekday in weekdayMap) {
+        return weekdayMap[weekday];
+      }
+    } catch {
+      // Fallback to UTC+3:30 offset if Intl timeZone is unavailable
+    }
+    const tehranTime = new Date(Date.now() + 3.5 * 60 * 60 * 1000);
+    return tehranTime.getUTCDay();
+  };
+
+  const currentDay = getCurrentDayOfWeek();
+
   const openingHours = [
-    { day: t('saturday'), hours: t('hours_weekday'), isToday: false },
-    { day: t('sunday'), hours: t('hours_weekday'), isToday: false },
-    { day: t('monday'), hours: t('hours_weekday'), isToday: false },
-    { day: t('tuesday'), hours: t('hours_weekday'), isToday: true },
-    { day: t('wednesday'), hours: t('hours_weekday'), isToday: false },
-    { day: t('thursday'), hours: t('hours_weekday'), isToday: false },
-    { day: t('friday'), hours: t('hours_weekday'), isToday: false },
+    { day: t('saturday'), hours: t('hours_weekday'), isToday: currentDay === 6 },
+    { day: t('sunday'), hours: t('hours_weekday'), isToday: currentDay === 0 },
+    { day: t('monday'), hours: t('hours_weekday'), isToday: currentDay === 1 },
+    { day: t('tuesday'), hours: t('hours_weekday'), isToday: currentDay === 2 },
+    { day: t('wednesday'), hours: t('hours_weekday'), isToday: currentDay === 3 },
+    { day: t('thursday'), hours: t('hours_weekday'), isToday: currentDay === 4 },
+    { day: t('friday'), hours: t('hours_weekday'), isToday: currentDay === 5 },
   ];
 
   const amenities = [
