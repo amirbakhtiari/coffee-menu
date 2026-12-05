@@ -89,47 +89,14 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
               initial={{ scale: 0.88, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-24 h-24 rounded-[28px] bg-white border border-[#ECE5DC] shadow-[0_10px_30px_rgba(154,109,71,0.06)] flex items-center justify-center mb-8"
+              className="relative w-24 h-24 rounded-[28px] bg-white border border-[#ECE5DC] shadow-[0_10px_30px_rgba(154,109,71,0.06)] flex items-center justify-center mb-8 overflow-hidden"
             >
-              {/* Inner delicate border line */}
-              <div className="absolute inset-1.5 rounded-[22px] border border-[#F5EFE8] pointer-events-none" />
-
-              {/* Minimal Line-Art Coffee Cup with Rising Steam */}
-              <svg
-                width="42"
-                height="42"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="text-[#9A6D47] relative z-10"
-              >
-                {/* Modern clean cup body */}
-                <path d="M18 8H6a1 1 0 0 0-1 1v6a5 5 0 0 0 5 5h4a5 5 0 0 0 5-5V9a1 1 0 0 0-1-1Z" />
-                {/* Clean geometric handle */}
-                <path d="M18 10h1.5a2.5 2.5 0 0 1 0 5H18" />
-                {/* Minimalist steam curls with gentle CSS animation */}
-                <motion.path
-                  d="M9 3v2.5"
-                  initial={{ opacity: 0.4, y: 1 }}
-                  animate={{ opacity: [0.4, 0.9, 0.4], y: [-1, 1, -1] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                />
-                <motion.path
-                  d="M12 2v3.5"
-                  initial={{ opacity: 0.5, y: -1 }}
-                  animate={{ opacity: [0.5, 1, 0.5], y: [1, -1, 1] }}
-                  transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
-                />
-                <motion.path
-                  d="M15 3v2.5"
-                  initial={{ opacity: 0.4, y: 1 }}
-                  animate={{ opacity: [0.4, 0.9, 0.4], y: [-1, 1, -1] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-                />
-              </svg>
+              <img 
+                src="/icon-192.png" 
+                alt="Café Arsia Logo" 
+                className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
             </motion.div>
 
             {/* Brand Title: Crisp Persian & Minimal Latin */}
