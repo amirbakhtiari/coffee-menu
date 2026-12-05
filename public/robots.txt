@@ -1,6 +1,15 @@
 User-agent: *
 Allow: /
 Allow: /cafe-info
-Allow: /menu
+Allow: /product/
+Disallow: /cart
+Disallow: /payment-method
+Disallow: /online-order
+Disallow: /offline-order
+Disallow: /gateway-transition
+Disallow: /payment-result
+Disallow: /profile
+Disallow: /edit-profile
+Disallow: /orders
 
-Sitemap: https://abracafe.ir/sitemap.xml
+Sitemap: https://arsiacoffee.ir/sitemap.xml

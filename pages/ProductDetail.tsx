@@ -11,6 +11,7 @@ import { motion } from 'framer-motion';
 import AppBar from '../components/AppBar';
 import { RelatedProducts } from '../components/RelatedProducts';
 import { useTranslation } from '../store/useLanguageStore';
+import SEO from '../components/SEO';
 
 const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -85,6 +86,32 @@ const ProductDetail: React.FC = () => {
     return t('size_l');
   };
 
+  const productSchema = useMemo(() => {
+    if (!product) return undefined;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'MenuItem',
+      name: product.name,
+      description: product.description || `${product.name} در آرسیا کافه جهانشهر کرج`,
+      image: product.image || 'https://arsiacoffee.ir/cafe-hero.png',
+      ...(product.price !== null && product.price !== undefined
+        ? {
+            offers: {
+              '@type': 'Offer',
+              price: product.price * 10,
+              priceCurrency: 'IRR',
+              availability: 'https://schema.org/InStock',
+            },
+          }
+        : {}),
+      provider: {
+        '@type': 'CafeOrCoffeeShop',
+        name: 'آرسیا کافه',
+        address: 'جهانشهر کرج، میدان سپاه، خیابان بوستان',
+      },
+    };
+  }, [product]);
+
   if (loading || !product) {
     return (
       <PageTransition>
@@ -101,6 +128,15 @@ const ProductDetail: React.FC = () => {
 
   return (
     <PageTransition>
+      <SEO
+        title={`${product.name} | آرسیا کافه جهانشهر کرج`}
+        description={`${product.name} در آرسیا کافه جهانشهر کرج - ${product.description || 'سفارش آنلاین انواع قهوه تخصصی، صبحانه و املت در کافه آرسیا کرج'}`}
+        keywords={`${product.name}, آرسیا کافه, کافه آرسیا, جهانشهر کرج, قهوه, صبحانه, املت`}
+        ogType="product"
+        ogImage={product.image || '/cafe-hero.png'}
+        canonicalUrl={typeof window !== 'undefined' ? `${window.location.origin}/product/${product.id}` : `https://arsiacoffee.ir/product/${product.id}`}
+        schemaJson={productSchema}
+      />
       <div className="relative min-h-screen bg-white dark:bg-dark" dir={dir}>
         {/* تصویر محصول در بالای صفحه */}
         <div className="fixed top-0 left-0 right-0 h-[320px] max-w-md mx-auto z-0 bg-secondary/10 dark:bg-black flex items-center justify-center overflow-hidden">

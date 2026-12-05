@@ -28,33 +28,54 @@ const CafeInfo: React.FC = () => {
   const { data: cafeStatus } = useCafeStatus();
   const isClosed = cafeStatus?.isClosed || false;
 
-  const cafeStructuredData = {
+  const cafeStructuredData = React.useMemo(() => ({
     '@context': 'https://schema.org',
-    '@type': 'CafeOrCoffeeShop',
-    '@id': 'https://arsia.coffee/#cafe',
-    name: t('app_name'),
-    alternateName: ['Café Arsia', 'کافه آرسیا'],
-    image: ['https://arsia.coffee/cafe-hero.png'],
+    '@type': ['CafeOrCoffeeShop', 'Restaurant'],
+    '@id': 'https://arsiacoffee.ir/#cafe',
+    name: 'آرسیا کافه',
+    alternateName: ['کافه آرسیا', 'Café Arsia', 'کافه آرسیا جهانشهر کرج'],
+    image: ['https://arsiacoffee.ir/cafe-hero.png', 'https://arsiacoffee.ir/icon-512.png'],
     telephone: '+98-26-34475533',
-    url: 'https://arsia.coffee/cafe-info',
+    url: 'https://arsiacoffee.ir/cafe-info',
     priceRange: '$$',
-    servesCuisine: ['Specialty Coffee', 'Espresso Bar', 'Artisanal Desserts'],
+    servesCuisine: [
+      'قهوه تخصصی',
+      'اسپرسو بار',
+      'صبحانه',
+      'املت',
+      'صبحانه انگلیسی',
+      'کیک و دسر',
+      'نوشیدنی گرم و سرد',
+      'Specialty Coffee',
+      'Breakfast',
+      'Omelette',
+    ],
     description: t('about_cafe_desc'),
     address: {
       '@type': 'PostalAddress',
       streetAddress: t('location_desc'),
-      addressLocality: 'Karaj',
-      addressRegion: 'Alborz',
+      addressLocality: 'جهانشهر، کرج',
+      addressRegion: 'البرز',
       postalCode: '31498',
       addressCountry: 'IR',
     },
+    areaServed: ['جهانشهر کرج', 'کرج', 'البرز'],
     geo: {
       '@type': 'GeoCoordinates',
       latitude: 35.8272254,
       longitude: 50.9758073,
     },
     hasMap: 'https://maps.google.com/?q=35.8272254,50.9758073',
-  };
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '10:00',
+        closes: '22:00',
+      },
+    ],
+    sameAs: ['https://instagram.com/arsia.coffee'],
+  }), [t]);
 
   const getCurrentDayOfWeek = (): number => {
     try {
@@ -115,12 +136,12 @@ const CafeInfo: React.FC = () => {
   return (
     <PageTransition>
       <SEO 
-        title={`${t('cafe_info_title')} | ${t('app_name')}`}
-        description={t('about_cafe_desc')}
-        keywords="کافه آرسیا, Café Arsia, Specialty Coffee, Karaj Cafe, کرج میدان سپاه"
+        title={`${t('cafe_info_title')} | آرسیا کافه جهانشهر کرج`}
+        description="آدرس، شماره تماس، ساعات کاری و لوکیشن آرسیا کافه در جهانشهر کرج (میدان سپاه، خیابان بوستان)؛ سرو انواع قهوه تخصصی، صبحانه و املت."
+        keywords="آرسیا کافه, کافه آرسیا, کافه جهانشهر کرج, کافه کرج, صبحانه جهانشهر, املت کرج, میدان سپاه, خیابان بوستان, شماره تماس کافه آرسیا"
         ogType="restaurant"
         ogImage="/cafe-hero.png"
-        canonicalUrl={typeof window !== 'undefined' ? `${window.location.origin}/cafe-info` : 'https://arsia.coffee/cafe-info'}
+        canonicalUrl={typeof window !== 'undefined' ? `${window.location.origin}/cafe-info` : 'https://arsiacoffee.ir/cafe-info'}
         schemaJson={cafeStructuredData}
       />
       <div className="px-6 pb-6 min-h-screen bg-light-gray dark:bg-dark text-start transition-colors" dir={dir}>

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback, useEffect } from 'react';
+import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { LayoutGrid, Hash, Info, List } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -12,6 +12,7 @@ import { useCafeStatus } from '../hooks/api/useCafeApi';
 import HaloDivider from '../components/HaloDivider';
 import { useTranslation } from '../store/useLanguageStore';
 import { TableUnavailableModal } from '../components/TableUnavailableModal';
+import SEO from '../components/SEO';
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
@@ -116,8 +117,62 @@ const Home: React.FC = () => {
     if (node) observer.current.observe(node);
   }, [loading, hasMore, fetchMoreProducts, isFetchingNextPage]);
 
+  const homeStructuredData = useMemo(() => ({
+    '@context': 'https://schema.org',
+    '@type': ['CafeOrCoffeeShop', 'Restaurant'],
+    '@id': 'https://arsiacoffee.ir/#cafe',
+    name: 'آرسیا کافه',
+    alternateName: ['کافه آرسیا', 'Café Arsia', 'کافه آرسیا جهانشهر کرج'],
+    description:
+      'آرسیا کافه در جهانشهر کرج؛ منوی آنلاین انواع قهوه تخصصی، اسپرسو، لاته، صبحانه انگلیسی، املت، میان‌وعده، کیک و دسر.',
+    url: typeof window !== 'undefined' ? window.location.origin : 'https://arsiacoffee.ir',
+    image: ['https://arsiacoffee.ir/cafe-hero.png', 'https://arsiacoffee.ir/icon-512.png'],
+    telephone: '+98-26-34475533',
+    priceRange: '$$',
+    servesCuisine: ['قهوه تخصصی', 'صبحانه', 'املت', 'کیک و دسر', 'نوشیدنی گرم و سرد'],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'جهانشهر، میدان سپاه، خیابان شهید بهشتی به سمت سه راه گوهردشت، بعد از میدان سپاه، خیابان بوستان',
+      addressLocality: 'جهانشهر، کرج',
+      addressRegion: 'البرز',
+      postalCode: '31498',
+      addressCountry: 'IR',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 35.8272254,
+      longitude: 50.9758073,
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '10:00',
+        closes: '22:00',
+      },
+    ],
+    sameAs: ['https://instagram.com/arsia.coffee'],
+    hasMenu: {
+      '@type': 'Menu',
+      name: 'منوی دیجیتال آرسیا کافه جهانشهر کرج',
+      hasMenuSection: categories.map(cat => ({
+        '@type': 'MenuSection',
+        name: cat.label,
+      })),
+    },
+  }), [categories]);
+
   return (
     <PageTransition>
+      <SEO
+        title="آرسیا کافه | کافه آرسیا جهانشهر کرج - انواع قهوه، صبحانه و املت"
+        description="آرسیا کافه (کافه آرسیا) در جهانشهر کرج؛ منوی دیجیتال و سفارش آنلاین انواع قهوه تخصصی، اسپرسو، لاته، صبحانه انگلیسی، املت، کیک و نوشیدنی در محیطی دنج."
+        keywords="آرسیا کافه, کافه آرسیا, کافه جهانشهر کرج, کافه کرج, صبحانه جهانشهر کرج, املت جهانشهر, انواع قهوه کرج, میدان سپاه کرج, خیابان بوستان"
+        ogType="restaurant"
+        ogImage="/cafe-hero.png"
+        canonicalUrl={typeof window !== 'undefined' ? `${window.location.origin}/` : 'https://arsiacoffee.ir/'}
+        schemaJson={homeStructuredData}
+      />
       <div className="flex flex-col">
         {/* Top Header Card */}
         <div 

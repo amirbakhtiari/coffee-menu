@@ -21,12 +21,12 @@ export const SEO: React.FC<SEOProps> = ({
   robots = 'index, follow',
   schemaJson,
 }) => {
-  const currentUrl = canonicalUrl || (typeof window !== 'undefined' ? window.location.href : 'https://arsia.coffee');
+  const currentUrl = canonicalUrl || (typeof window !== 'undefined' ? window.location.href : 'https://arsiacoffee.ir');
   const fullImageUrl = ogImage.startsWith('http')
     ? ogImage
     : typeof window !== 'undefined'
     ? `${window.location.origin}${ogImage}`
-    : `https://arsia.coffee${ogImage}`;
+    : `https://arsiacoffee.ir${ogImage}`;
 
   useEffect(() => {
     // بروزرسانی عنوان تب و عنوان مرورگر برای موتورهای جستجو
@@ -55,7 +55,7 @@ export const SEO: React.FC<SEOProps> = ({
     setMetaTag('property', 'og:type', ogType);
     setMetaTag('property', 'og:url', currentUrl);
     setMetaTag('property', 'og:image', fullImageUrl);
-    setMetaTag('property', 'og:site_name', 'کافه آرسیا');
+    setMetaTag('property', 'og:site_name', 'آرسیا کافه | Café Arsia');
     setMetaTag('property', 'og:locale', 'fa_IR');
 
     // تگ‌های توییتر / X
@@ -95,30 +95,7 @@ export const SEO: React.FC<SEOProps> = ({
     };
   }, [title, description, keywords, currentUrl, fullImageUrl, ogType, robots, schemaJson]);
 
-  return (
-    <>
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      {keywords && <meta name="keywords" content={keywords} />}
-      <meta name="robots" content={robots} />
-      <link rel="canonical" href={currentUrl} />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:type" content={ogType} />
-      <meta property="og:url" content={currentUrl} />
-      <meta property="og:image" content={fullImageUrl} />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={fullImageUrl} />
-      {schemaJson && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJson) }}
-        />
-      )}
-    </>
-  );
+  return null;
 };
 
 export default SEO;

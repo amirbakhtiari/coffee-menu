@@ -141,7 +141,7 @@ export const translations = {
     // صفحه اطلاعات کافه
     cafe_info_title: 'اطلاعات و تماس با کافه',
     about_cafe_title: 'درباره کافه آرسیا',
-    about_cafe_desc: 'کافه آرسیا در کرج، میدان سپاه؛ محیطی دنج، مدرن و آرام با بالاترین کیفیت قهوه و دسر، اینترنت پرسرعت رایگان و مناسب کار با لپ‌تاپ.',
+    about_cafe_desc: 'آرسیا کافه در جهانشهر کرج (میدان سپاه، خیابان بوستان)؛ محیطی دنج و مدرن با انواع قهوه تخصصی، صبحانه، املت، کیک و دسر، اینترنت پرسرعت رایگان و مناسب کار با لپ‌تاپ.',
     amenities_title: 'امکانات و خدمات کافه',
     amenity_wifi: 'اینترنت وای‌فای پرسرعت رایگان',
     amenity_power: 'پریز برق و مناسب کار با لپ‌تاپ',
@@ -327,7 +327,7 @@ export const translations = {
     // Cafe Info Page
     cafe_info_title: 'Café Info & Contact',
     about_cafe_title: 'About Café Arsia',
-    about_cafe_desc: 'Café Arsia in Karaj, Sepah Sq, Boustan St: A modern, cozy sanctuary featuring award-winning specialty coffee, artisanal desserts, high-speed Wi-Fi, and a laptop-friendly workspace.',
+    about_cafe_desc: 'Café Arsia in Jahanshahr, Karaj (Sepah Sq, Boustan St): A modern, cozy sanctuary serving specialty coffees, fresh breakfast, omelettes, artisanal desserts, and high-speed Wi-Fi.',
     amenities_title: 'Amenities & Highlights',
     amenity_wifi: 'Free High-Speed Wi-Fi',
     amenity_power: 'Power Outlets at Tables',
