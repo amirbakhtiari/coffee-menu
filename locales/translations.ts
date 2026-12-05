@@ -134,7 +134,7 @@ export const translations = {
     milk_regular: 'معمولی',
     milk_oat: 'جو دوسر',
     milk_soy: 'سویا',
-    about_coffee_title: 'درباره این قهوه',
+    about_coffee_title: 'درباره این محصول',
     add_to_cart_btn: 'افزودن به سبد خرید',
     item_added_success: 'به سبد خرید اضافه شد',
 
@@ -320,7 +320,7 @@ export const translations = {
     milk_regular: 'Whole Milk',
     milk_oat: 'Oat Milk',
     milk_soy: 'Soy Milk',
-    about_coffee_title: 'About This Beverage',
+    about_coffee_title: 'About This Product',
     add_to_cart_btn: 'Add to Cart',
     item_added_success: 'Added to cart successfully',
 
@@ -506,7 +506,7 @@ export const translations = {
     milk_regular: 'Обычное',
     milk_oat: 'Овсяное',
     milk_soy: 'Соевое',
-    about_coffee_title: 'О кофе',
+    about_coffee_title: 'О продукте',
     add_to_cart_btn: 'В корзину',
     item_added_success: 'Успешно добавлено в корзину',
 
@@ -692,7 +692,7 @@ export const translations = {
     milk_regular: '全脂鲜奶',
     milk_oat: '燕麦奶',
     milk_soy: '有机豆奶',
-    about_coffee_title: '关于此款咖啡',
+    about_coffee_title: '关于此商品',
     add_to_cart_btn: '加入购物车',
     item_added_success: '已成功加入购物车',
 
