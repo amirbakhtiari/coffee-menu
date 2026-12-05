@@ -140,14 +140,14 @@ const ProductDetail: React.FC = () => {
               <div className="flex justify-between items-start">
                 {/* نام محصول به عنوان نام اصیل قهوه حفظ می‌شود */}
                 <h1 className="text-2xl font-black text-dark dark:text-white">{product.name}</h1>
-                <div className="bg-primary/10 px-3 py-1 rounded-full text-primary font-black text-[10px]">
+                {/* <div className="bg-primary/10 px-3 py-1 rounded-full text-primary font-black text-[10px]">
                   {t('cup_size_title')}: {getSizeLabel(size)}
-                </div>
+                </div> */}
               </div>
               <p className="text-muted dark:text-white/40 text-[11px] mt-1 font-medium">{product.subName}</p>
             </div>
 
-            <div className="flex flex-col gap-8">
+            {/* <div className="flex flex-col gap-8">
               <section>
                 <div className="flex items-center gap-2 mb-4">
                   <Coffee size={18} className="text-primary" />
@@ -208,7 +208,7 @@ const ProductDetail: React.FC = () => {
                   ))}
                 </div>
               </section>
-            </div>
+            </div> */}
 
             <div>
               <h2 className="font-black text-sm mb-3 text-dark dark:text-white">{t('about_coffee_title')}</h2>
@@ -228,7 +228,7 @@ const ProductDetail: React.FC = () => {
               <div className="flex flex-col items-end pl-2">
                 <div className="flex items-center gap-1">
                   {isUnavailable ? (
-                    <span className="text-lg font-black text-white/60">{t('unavailable_label')}</span>
+                    <span className="text-sm font-black text-white/70">{t('order_unavailable_label')}</span>
                   ) : (
                     <>
                       <span className="text-2xl font-black text-white">{(calculatedUnitPrice * quantity).toLocaleString()}</span>
@@ -257,7 +257,7 @@ const ProductDetail: React.FC = () => {
           >
             {isUnavailable ? (
               <div className="flex items-center justify-center gap-2 w-full">
-                <span className="font-black text-sm">{t('unavailable_label')}</span>
+                <span className="font-black text-sm">{t('order_unavailable_full')}</span>
               </div>
             ) : actionSuccess ? (
               <div className="flex items-center justify-center gap-2 w-full animate-bounce">

@@ -11,18 +11,12 @@ interface RelatedProductCardProps {
 const RelatedProductCard: React.FC<RelatedProductCardProps> = ({ product }) => {
   const [imageError, setImageError] = useState(!product.image);
   const navigate = useNavigate();
-  const isUnavailable = product.price === null || product.price === undefined;
+  const isOrderDisabled = product.price === null || product.price === undefined;
 
   return (
     <div 
-      onClick={() => {
-        if (!isUnavailable) navigate(`/product/${product.id}`);
-      }}
-      className={`w-28 shrink-0 bg-gray-50/50 dark:bg-white/[0.02] border border-gray-100 dark:border-white/5 rounded-2xl p-2 transition-all text-right select-none snap-start group ${
-        isUnavailable
-          ? 'opacity-55 grayscale-[40%] cursor-not-allowed'
-          : 'cursor-pointer active:scale-95 hover:border-primary/20 dark:hover:border-primary/20'
-      }`}
+      onClick={() => navigate(`/product/${product.id}`)}
+      className="w-28 shrink-0 bg-gray-50/50 dark:bg-white/[0.02] border border-gray-100 dark:border-white/5 rounded-2xl p-2 cursor-pointer active:scale-95 hover:border-primary/20 dark:hover:border-primary/20 transition-all text-right select-none snap-start group"
     >
       <div className="relative aspect-square overflow-hidden rounded-xl bg-secondary/10 flex items-center justify-center">
         {product.image && !imageError ? (
@@ -38,7 +32,7 @@ const RelatedProductCard: React.FC<RelatedProductCardProps> = ({ product }) => {
           </div>
         )}
         
-        {product.discountPercent && !isUnavailable && (
+        {product.discountPercent && !isOrderDisabled && (
           <span className="absolute top-1.5 right-1.5 bg-red-500 text-white text-[8px] font-black px-1.5 py-0.5 rounded-full shadow-sm">
             ٪{product.discountPercent}
           </span>
@@ -50,8 +44,8 @@ const RelatedProductCard: React.FC<RelatedProductCardProps> = ({ product }) => {
         <p className="text-muted text-[8px] truncate opacity-60 m-0">{product.subName}</p>
         
         <div className="flex items-baseline justify-end gap-1 mt-1">
-          {isUnavailable ? (
-            <span className="text-muted dark:text-white/40 font-black text-[10px]">ناموجود</span>
+          {isOrderDisabled ? (
+            <span className="text-muted dark:text-white/40 font-bold text-[9px]">سفارش غیرفعال</span>
           ) : (
             <>
               <span className="text-primary font-black text-[11px]">{(product.price ?? 0).toLocaleString()}</span>
