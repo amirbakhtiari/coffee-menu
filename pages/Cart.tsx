@@ -146,7 +146,7 @@ const Cart: React.FC = () => {
                            )}
                         </div>
                       <div className="flex items-center gap-1 text-primary font-black text-sm leading-none">
-                        <span>{item.price.toLocaleString()}</span>
+                        <span>{(item.price ?? 0).toLocaleString()}</span>
                         <span className="text-[10px] font-black opacity-80">{t('currency')}</span>
                       </div>
                     </div>

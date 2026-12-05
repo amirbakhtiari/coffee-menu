@@ -23,6 +23,7 @@ export const useCartStore = create<CartState>((set, get) => ({
   items: [],
   
   addToCart: (product, quantity = 1, options) => {
+    if (product.price === null || product.price === undefined) return;
     const defaultOptions: ProductOptions = options || {
       size: 'M',
       sugar: '50%',
@@ -49,6 +50,7 @@ export const useCartStore = create<CartState>((set, get) => ({
   },
 
   setCartItemQuantity: (product, quantity, options) => {
+    if (product.price === null || product.price === undefined) return;
     const cartId = `${product.id}-${options.size}-${options.sugar}-${options.milk}-${options.syrupType}-${options.syrupAmount}`;
     
     set((state) => {
@@ -71,6 +73,7 @@ export const useCartStore = create<CartState>((set, get) => ({
   },
 
   updateProductQuantity: (product, delta) => {
+    if (product.price === null || product.price === undefined) return;
     // در صفحه اصلی همیشه از سایز متوسط استفاده می‌کنیم
     const defaultOptions: ProductOptions = {
       size: 'M',
@@ -119,17 +122,18 @@ export const useCartStore = create<CartState>((set, get) => ({
   clearCart: () => set({ items: [] }),
 
   totalAmount: () => {
-    return get().items.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+    return get().items.reduce((acc, item) => acc + ((item.price ?? 0) * item.quantity), 0);
   },
 
   totalOriginalAmount: () => {
-    return get().items.reduce((acc, item) => acc + ((item.originalPrice || item.price) * item.quantity), 0);
+    return get().items.reduce((acc, item) => acc + ((item.originalPrice || item.price || 0) * item.quantity), 0);
   },
 
   totalDiscount: () => {
     return get().items.reduce((acc, item) => {
-      if (item.originalPrice && item.originalPrice > item.price) {
-        return acc + ((item.originalPrice - item.price) * item.quantity);
+      const price = item.price ?? 0;
+      if (item.originalPrice && item.originalPrice > price) {
+        return acc + ((item.originalPrice - price) * item.quantity);
       }
       return acc;
     }, 0);

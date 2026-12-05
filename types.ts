@@ -16,24 +16,57 @@ export interface ProductOptions {
   syrupAmount: '۰' | '۱' | '۲';
 }
 
+export interface ApiCategory {
+  id: number;
+  name: string;
+  slug: string;
+  priority: number;
+  is_active: boolean;
+}
+
 export interface Category {
-  id: CategoryType;
+  id: string;
+  apiId?: number;
+  name: string;
   label: string;
+  slug?: string;
+  priority?: number;
+  is_active?: boolean;
   icon: string;
+}
+
+export interface ApiProduct {
+  id: number;
+  name: string;
+  code: string;
+  description: string | null;
+  category_ids: number[];
+  image_url: string | null;
+  price: number | null;
+}
+
+export interface ApiProductsResponse {
+  items: ApiProduct[];
+  total: number;
+  page: number;
+  page_size: number;
 }
 
 export interface Product {
   id: string;
+  code?: string;
   name: string;
   subName: string;
-  price: number; // قیمت نهایی (بعد از تخفیف)
+  price: number | null; // قیمت نهایی (در صورت null بودن غیرفعال است)
   originalPrice?: number; // قیمت قبل از تخفیف (اختیاری)
   discountPercent?: number; // درصد تخفیف (اختیاری)
   rating: number;
   image: string;
-  category: CategoryType;
+  category: CategoryType | string;
+  categoryIds?: number[];
   description: string;
   volume: string;
+  isAvailable?: boolean;
 }
 
 export interface CartItem extends Product {

@@ -1,59 +1,134 @@
+import { ApiProduct, ApiProductsResponse, Product } from '../../types';
 
-import { PRODUCTS } from '../../api/mockData';
-import { Product, CategoryType } from '../../types';
+const API_BASE_URL = 'https://api.arsiacoffee.ir';
+const PRODUCTS_WITH_PRICES_URL = `${API_BASE_URL}/api/v1/products/with-prices`;
 
-export const fetchProducts = async (category?: CategoryType, page = 1, pageSize = 8): Promise<Product[]> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      let filtered = [...PRODUCTS];
-      if (category && category !== CategoryType.PREVIOUS_ORDERS) {
-        filtered = filtered.filter(p => p.category === category);
-      }
-      
-      // Simulate more data by repeating filtered products for testing infinite scroll
-      // In a real app, this would be a real DB query with limit/offset
-      const totalAvailable = filtered.length * 3; // Simulate 3 times more data
-      const extendedList: Product[] = [];
-      for (let i = 0; i < 3; i++) {
-        filtered.forEach(p => extendedList.push({ ...p, id: `${p.id}-page-${i}` }));
-      }
+const resolveImageUrl = (imageUrl: string | null | undefined): string => {
+  if (!imageUrl) return '';
+  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) {
+    return imageUrl;
+  }
+  return `${API_BASE_URL}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
+};
 
-      const start = (page - 1) * pageSize;
-      const end = start + pageSize;
-      
-      resolve(extendedList.slice(start, end));
-    }, 1000);
+const mapApiProductToProduct = (item: ApiProduct): Product => {
+  const categoryIds = Array.isArray(item.category_ids) ? item.category_ids : [];
+  const primaryCategory = categoryIds.length > 0 ? String(categoryIds[0]) : '';
+  const price = typeof item.price === 'number' ? item.price : null;
+
+  return {
+    id: String(item.id),
+    code: item.code,
+    name: item.name,
+    subName: item.description || '',
+    description: item.description || '',
+    price,
+    rating: 4.8,
+    image: resolveImageUrl(item.image_url),
+    category: primaryCategory,
+    categoryIds,
+    volume: '',
+    isAvailable: price !== null,
+  };
+};
+
+export interface PaginatedProductsResult {
+  items: Product[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export const fetchProducts = async (
+  category?: string,
+  page = 1,
+  pageSize = 20
+): Promise<PaginatedProductsResult> => {
+  const params = new URLSearchParams({
+    page: String(page),
+    page_size: String(pageSize),
   });
+
+  if (category) {
+    params.set('category_id', category);
+  }
+
+  const response = await fetch(`${PRODUCTS_WITH_PRICES_URL}?${params.toString()}`, {
+    method: 'GET',
+    headers: {
+      Accept: 'application/json',
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`خطا در دریافت محصولات (${response.status})`);
+  }
+
+  const data: ApiProductsResponse = await response.json();
+  const rawItems = Array.isArray(data?.items) ? data.items : [];
+
+  const filteredItems = category
+    ? rawItems.filter(
+        (item) =>
+          Array.isArray(item.category_ids) &&
+          item.category_ids.includes(Number(category))
+      )
+    : rawItems;
+
+  return {
+    items: filteredItems.map(mapApiProductToProduct),
+    total: typeof data?.total === 'number' ? data.total : filteredItems.length,
+    page: typeof data?.page === 'number' ? data.page : page,
+    pageSize: typeof data?.page_size === 'number' ? data.page_size : pageSize,
+  };
 };
 
 export const fetchProductById = async (id: string): Promise<Product> => {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      // Extract original ID if it's a simulated page ID (e.g., "4-page-0" -> "4")
-      const originalId = id.includes('-page-') ? id.split('-page-')[0] : id;
-      const product = PRODUCTS.find(p => p.id === originalId);
-      
-      if (product) {
-        // Return a copy with the provided ID to maintain consistency
-        resolve({ ...product, id });
-      } else {
-        reject(new Error(`محصول با کد ${id} یافت نشد`));
-      }
-    }, 500);
-  });
+  // Search paginated with-prices endpoint so price (and null disabled status) is accurate
+  const pageSize = 100;
+  let page = 1;
+  let total = Infinity;
+
+  while ((page - 1) * pageSize < total) {
+    const params = new URLSearchParams({
+      page: String(page),
+      page_size: String(pageSize),
+    });
+
+    const response = await fetch(`${PRODUCTS_WITH_PRICES_URL}?${params.toString()}`, {
+      method: 'GET',
+      headers: {
+        Accept: 'application/json',
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`خطا در دریافت اطلاعات محصول (${response.status})`);
+    }
+
+    const data: ApiProductsResponse = await response.json();
+    const rawItems = Array.isArray(data?.items) ? data.items : [];
+    total = typeof data?.total === 'number' ? data.total : rawItems.length;
+
+    const match = rawItems.find((item) => String(item.id) === String(id));
+    if (match) {
+      return mapApiProductToProduct(match);
+    }
+
+    if (rawItems.length < pageSize) {
+      break;
+    }
+    page += 1;
+  }
+
+  throw new Error(`محصول با کد ${id} یافت نشد`);
 };
 
-export const fetchRelatedProducts = async (productId: string, category?: CategoryType, limit = 5): Promise<Product[]> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      const originalId = productId.includes('-page-') ? productId.split('-page-')[0] : productId;
-      let filtered = PRODUCTS.filter(p => p.id !== originalId);
-      
-      if (category && category !== CategoryType.PREVIOUS_ORDERS) {
-        filtered = filtered.filter(p => p.category === category);
-      }
-      
-      resolve(filtered.slice(0, limit));
-    }, 600);
-  });
+export const fetchRelatedProducts = async (
+  productId: string,
+  category?: string,
+  limit = 5
+): Promise<Product[]> => {
+  const result = await fetchProducts(category, 1, 20);
+  return result.items.filter((p) => p.id !== String(productId)).slice(0, limit);
 };

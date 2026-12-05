@@ -40,9 +40,11 @@ const ProductDetail: React.FC = () => {
   const setCartItemQuantity = useCartStore(state => state.setCartItemQuantity);
   const getSpecificItem = useCartStore(state => state.getSpecificItem);
 
+  const isUnavailable = !product || product.price === null || product.price === undefined;
+
   // Price calculations based on cup size
   const calculatedUnitPrice = useMemo(() => {
-    if (!product) return 0;
+    if (!product || product.price === null || product.price === undefined) return 0;
     let base = product.price;
     if (size === 'S') return base - 10000;
     if (size === 'L') return base + 15000;
@@ -62,6 +64,7 @@ const ProductDetail: React.FC = () => {
   }, [product]);
 
   const handleAddToCart = () => {
+    if (isUnavailable) return;
     if (isClosed) {
       setModalOpen(true);
       return;
@@ -218,14 +221,20 @@ const ProductDetail: React.FC = () => {
 
             <div className="flex justify-between items-center bg-dark rounded-[36px] p-5 shadow-2xl mt-8 mb-6">
               <div className="flex items-center gap-4 bg-white/5 p-1 rounded-2xl">
-                <button onClick={() => setQuantity(q => Math.max(1, q - 1))} className="w-11 h-11 bg-white/10 rounded-xl flex items-center justify-center text-white active:scale-90 transition-transform cursor-pointer"><Minus size={18} /></button>
+                <button disabled={isUnavailable} onClick={() => setQuantity(q => Math.max(1, q - 1))} className="w-11 h-11 bg-white/10 rounded-xl flex items-center justify-center text-white active:scale-90 transition-transform cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"><Minus size={18} /></button>
                 <span className="font-black text-xl text-white min-w-[28px] text-center">{quantity}</span>
-                <button onClick={() => setQuantity(q => q + 1)} className="w-11 h-11 bg-primary rounded-xl flex items-center justify-center text-white active:scale-90 transition-transform cursor-pointer"><Plus size={18} /></button>
+                <button disabled={isUnavailable} onClick={() => setQuantity(q => q + 1)} className="w-11 h-11 bg-primary rounded-xl flex items-center justify-center text-white active:scale-90 transition-transform cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"><Plus size={18} /></button>
               </div>
               <div className="flex flex-col items-end pl-2">
                 <div className="flex items-center gap-1">
-                  <span className="text-2xl font-black text-white">{(calculatedUnitPrice * quantity).toLocaleString()}</span>
-                  <span className="text-xs text-primary font-black ml-1">{t('currency')}</span>
+                  {isUnavailable ? (
+                    <span className="text-lg font-black text-white/60">{t('unavailable_label')}</span>
+                  ) : (
+                    <>
+                      <span className="text-2xl font-black text-white">{(calculatedUnitPrice * quantity).toLocaleString()}</span>
+                      <span className="text-xs text-primary font-black ml-1">{t('currency')}</span>
+                    </>
+                  )}
                 </div>
                 <span className="text-[9px] text-primary font-black uppercase tracking-widest mt-1">{t('total_payable')}</span>
               </div>
@@ -237,14 +246,20 @@ const ProductDetail: React.FC = () => {
         <div className="fixed bottom-0 left-0 right-0 p-4 bg-white/95 dark:bg-dark/95 backdrop-blur-2xl border-t border-gray-100 dark:border-white/5 max-w-md mx-auto z-50 transition-colors shadow-[0_-8px_30px_rgba(0,0,0,0.08)]">
           <button 
             onClick={handleAddToCart} 
-            disabled={actionSuccess} 
-            className={`w-full h-14 px-4 rounded-2xl flex items-center justify-between text-sm font-bold transition-all duration-300 shadow-lg active:scale-[0.98] cursor-pointer ${
-              existingItem 
-                ? 'bg-dark dark:bg-black/50 text-white shadow-black/20' 
-                : 'bg-primary text-white shadow-primary/30 hover:bg-primary/95'
+            disabled={actionSuccess || isUnavailable} 
+            className={`w-full h-14 px-4 rounded-2xl flex items-center justify-between text-sm font-bold transition-all duration-300 shadow-lg ${
+              isUnavailable
+                ? 'bg-gray-200 dark:bg-white/10 text-gray-500 dark:text-white/40 cursor-not-allowed shadow-none'
+                : existingItem 
+                  ? 'bg-dark dark:bg-black/50 text-white shadow-black/20 active:scale-[0.98] cursor-pointer' 
+                  : 'bg-primary text-white shadow-primary/30 hover:bg-primary/95 active:scale-[0.98] cursor-pointer'
             }`}
           >
-            {actionSuccess ? (
+            {isUnavailable ? (
+              <div className="flex items-center justify-center gap-2 w-full">
+                <span className="font-black text-sm">{t('unavailable_label')}</span>
+              </div>
+            ) : actionSuccess ? (
               <div className="flex items-center justify-center gap-2 w-full animate-bounce">
                 <Check size={20} className="stroke-[2.5]" />
                 <span className="font-black text-base">{t('item_added_success')}</span>

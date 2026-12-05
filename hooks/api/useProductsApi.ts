@@ -1,11 +1,9 @@
-
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { CategoryType } from '../../types';
 import { fetchProducts, fetchProductById, fetchRelatedProducts } from '../../services/api/products';
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 20;
 
-export const useProducts = (category?: CategoryType) => {
+export const useProducts = (category?: string) => {
   const {
     data,
     fetchNextPage,
@@ -18,14 +16,18 @@ export const useProducts = (category?: CategoryType) => {
     queryFn: ({ pageParam = 1 }) => fetchProducts(category, pageParam, PAGE_SIZE),
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) => {
-      return lastPage.length === PAGE_SIZE ? allPages.length + 1 : undefined;
+      const loadedCount = allPages.reduce((sum, p) => sum + p.items.length, 0);
+      return loadedCount < lastPage.total ? allPages.length + 1 : undefined;
     },
+    enabled: Boolean(category),
   });
 
-  const products = data?.pages.flat() || [];
+  const products = data?.pages.flatMap((page) => page.items) || [];
+  const total = data?.pages[0]?.total ?? products.length;
 
   return { 
-    products, 
+    products,
+    total,
     loading: isLoading, 
     error: isError ? 'خطا در دریافت اطلاعات از سرور' : null, 
     hasMore: hasNextPage, 
@@ -45,7 +47,7 @@ export const useProduct = (id?: string) => {
   });
 };
 
-export const useRelatedProducts = (id?: string, category?: CategoryType) => {
+export const useRelatedProducts = (id?: string, category?: string) => {
   return useQuery({
     queryKey: ['related-products', id, category],
     queryFn: () => {

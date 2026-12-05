@@ -344,7 +344,7 @@ const OrderDetail: React.FC = () => {
                   <p className="text-[10px] text-muted dark:text-white/40 font-bold mt-0.5">{item.subName || item.volume}</p>
                   <div className="flex flex-row justify-between items-center mt-2">
                     <div className="flex items-center gap-1 text-xs font-black text-dark dark:text-white">
-                      <span>{item.price.toLocaleString()}</span>
+                      <span>{(item.price ?? 0).toLocaleString()}</span>
                       <span className="text-[10px] text-primary">{t('currency')}</span>
                     </div>
                     <div className="flex flex-row items-center gap-1.5 px-2 py-1 bg-primary/5 dark:bg-primary/10 rounded-lg">

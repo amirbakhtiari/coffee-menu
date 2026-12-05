@@ -6,7 +6,6 @@ import CategoryBar from '../components/CategoryBar';
 import ProductCard from '../components/ProductCard';
 import { useProducts } from '../hooks/api/useProductsApi';
 import { useCategories } from '../hooks/api/useCategoriesApi';
-import { CategoryType } from '../types';
 import PageTransition from '../components/PageTransition';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSwipeGesture } from '../hooks/useSwipeGesture';
@@ -16,12 +15,19 @@ import AppBar from '../components/AppBar';
 
 const Menu: React.FC = () => {
   const navigate = useNavigate();
-  const [selectedCategory, setSelectedCategory] = useState<CategoryType>(CategoryType.DISCOUNTED);
+  const [selectedCategory, setSelectedCategory] = useState<string>('');
   
   const { data: categories = [], isLoading: categoriesLoading } = useCategories();
 
+  useEffect(() => {
+    if (categories.length > 0 && (!selectedCategory || !categories.some(c => c.id === selectedCategory))) {
+      setSelectedCategory(categories[0].id);
+    }
+  }, [categories, selectedCategory]);
+
   // Scroll to safety boundary when category changes to prevent the top AppBar from suddenly sliding down
   useEffect(() => {
+    if (!selectedCategory) return;
     if (window.scrollY > 100) {
       window.scrollTo(0, 100);
     } else {
@@ -131,7 +137,7 @@ const Menu: React.FC = () => {
                 </React.Fragment>
               ))}
 
-              {(loading || isFetchingNextPage) && (
+              {(categoriesLoading || loading || isFetchingNextPage) && (
                 <>
                   {[1, 2, 3, 4].map(i => (
                     <div key={`loading-${i}`} className={viewMode === 'grid' ? "bg-white/70 dark:bg-white/[0.03] p-2.5 rounded-[20px] flex flex-col gap-2 animate-pulse" : "bg-transparent p-2 rounded-[18px] flex flex-row gap-2.5 animate-pulse h-24"}>
@@ -145,7 +151,7 @@ const Menu: React.FC = () => {
                 </>
               )}
 
-              {!hasMore && products.length > 0 && (
+              {!categoriesLoading && !hasMore && products.length > 0 && (
                 <div className="col-span-full pt-8 pb-2 flex flex-col items-center gap-2 opacity-30 select-none">
                   <div className="w-10 h-px bg-current" />
                   <span className="text-[10px] font-black uppercase tracking-widest">پایان منو</span>
@@ -155,7 +161,7 @@ const Menu: React.FC = () => {
           </AnimatePresence>
         </div>
         
-        {!loading && products.length === 0 && (
+        {!categoriesLoading && !loading && products.length === 0 && (
           <div className="text-center py-20 text-muted italic text-sm font-medium">محصولی در این دسته‌بندی یافت نشد.</div>
         )}
       </div>

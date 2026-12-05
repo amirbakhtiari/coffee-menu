@@ -6,7 +6,6 @@ import CategoryBar from '../components/CategoryBar';
 import ProductCard from '../components/ProductCard';
 import { useProducts } from '../hooks/api/useProductsApi';
 import { useCategories } from '../hooks/api/useCategoriesApi';
-import { CategoryType } from '../types';
 import PageTransition from '../components/PageTransition';
 import { useSwipeGesture } from '../hooks/useSwipeGesture';
 import { useCafeStatus } from '../hooks/api/useCafeApi';
@@ -16,7 +15,7 @@ import { TableUnavailableModal } from '../components/TableUnavailableModal';
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
-  const [selectedCategory, setSelectedCategory] = useState<CategoryType>(CategoryType.DISCOUNTED);
+  const [selectedCategory, setSelectedCategory] = useState<string>('');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [isPinned, setIsPinned] = useState(false);
   const [isTableModalOpen, setIsTableModalOpen] = useState(false);
@@ -52,8 +51,15 @@ const Home: React.FC = () => {
 
   const { data: categories = [], isLoading: categoriesLoading } = useCategories();
 
+  useEffect(() => {
+    if (categories.length > 0 && (!selectedCategory || !categories.some(c => c.id === selectedCategory))) {
+      setSelectedCategory(categories[0].id);
+    }
+  }, [categories, selectedCategory]);
+
   // Scroll to safety boundary when category changes
   useEffect(() => {
+    if (!selectedCategory) return;
     if (window.scrollY > 100) {
       window.scrollTo(0, 100);
     } else {
@@ -96,7 +102,7 @@ const Home: React.FC = () => {
     threshold: 50,
   });
 
-  const { products, loading, hasMore, fetchMoreProducts, isFetchingNextPage } = useProducts(selectedCategory);
+  const { products, total, loading, hasMore, fetchMoreProducts, isFetchingNextPage } = useProducts(selectedCategory);
 
   const observer = useRef<IntersectionObserver>();
   const lastProductElementRef = useCallback((node: HTMLDivElement) => {
@@ -211,10 +217,10 @@ const Home: React.FC = () => {
         <div ref={swipeContainerRef} className="px-4 pb-4 mt-3 select-none touch-pan-y">
           <div className="flex items-center justify-between mb-3 px-1">
             <h2 className="text-sm font-black text-dark dark:text-white">
-              {selectedCategory === CategoryType.DISCOUNTED ? t('featured_offers') : t('featured_items')}
+              {categories.find(c => c.id === selectedCategory)?.label || t('featured_items')}
             </h2>
             <span className="text-[10px] font-black text-muted dark:text-white/40 bg-white dark:bg-white/5 py-1 px-3 rounded-lg shadow-sm border border-gray-100 dark:border-white/5">
-              {products.length} {t('products_count')}
+              {total} {t('products_count')}
             </span>
           </div>
 
@@ -251,7 +257,7 @@ const Home: React.FC = () => {
                 </React.Fragment>
               ))}
 
-              {(loading || isFetchingNextPage) && (
+              {(categoriesLoading || loading || isFetchingNextPage) && (
                 <>
                   {[1, 2, 3, 4].map(i => (
                     <div key={`loading-${i}`} className={viewMode === 'grid' ? "bg-white/70 dark:bg-white/[0.03] p-2.5 rounded-[20px] flex flex-col gap-2 animate-pulse" : "bg-transparent p-2 rounded-[18px] flex flex-row gap-2.5 animate-pulse h-24"}>
@@ -265,7 +271,7 @@ const Home: React.FC = () => {
                 </>
               )}
 
-              {!hasMore && products.length > 0 && (
+              {!categoriesLoading && !hasMore && products.length > 0 && (
                 <div className="col-span-full pt-8 pb-2 flex flex-col items-center gap-2 opacity-30 select-none text-center">
                   <div className="w-10 h-px bg-current" />
                   <span className="text-[10px] font-black uppercase tracking-widest">{t('end_of_menu')}</span>
@@ -274,7 +280,7 @@ const Home: React.FC = () => {
             </motion.div>
           </AnimatePresence>
           
-          {!loading && products.length === 0 && (
+          {!categoriesLoading && !loading && products.length === 0 && (
             <div className="text-center py-20 text-muted italic text-sm font-medium">{t('no_products')}</div>
           )}
         </div>

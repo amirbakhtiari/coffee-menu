@@ -1,14 +1,30 @@
-
 import React, { useRef, useState, useEffect } from 'react';
-import { CategoryType } from '../types';
-import { Coffee, Milk, Zap, Loader, ChevronLeft, ChevronRight, Percent, History, Droplets } from 'lucide-react';
+import { Category, CategoryType } from '../types';
+import { 
+  Coffee, 
+  Milk, 
+  Zap, 
+  Loader, 
+  ChevronLeft, 
+  ChevronRight, 
+  Percent, 
+  History, 
+  Droplets,
+  Snowflake,
+  CupSoda,
+  Flame,
+  Leaf,
+  GlassWater,
+  CakeSlice,
+  Croissant
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from '../store/useLanguageStore';
 
 interface CategoryBarProps {
-  selected: CategoryType;
-  onSelect: (cat: CategoryType) => void;
-  categories?: { id: CategoryType; label: string; icon: string }[];
+  selected: string;
+  onSelect: (cat: string) => void;
+  categories?: Category[];
   loading?: boolean;
 }
 
@@ -20,6 +36,13 @@ const ICON_MAP: Record<string, React.FC<any>> = {
   'Zap': Zap,
   'Loader': Loader,
   'Milk': Milk,
+  'Snowflake': Snowflake,
+  'CupSoda': CupSoda,
+  'Flame': Flame,
+  'Leaf': Leaf,
+  'GlassWater': GlassWater,
+  'CakeSlice': CakeSlice,
+  'Croissant': Croissant,
 };
 
 const CategoryBar: React.FC<CategoryBarProps> = ({ selected, onSelect, categories = [], loading = false }) => {
@@ -27,7 +50,8 @@ const CategoryBar: React.FC<CategoryBarProps> = ({ selected, onSelect, categorie
   const scrollRef = useRef<HTMLDivElement>(null);
   const [showIndicator, setShowIndicator] = useState(true);
 
-  const getCategoryLabel = (cat: { id: CategoryType; label: string }) => {
+  const getCategoryLabel = (cat: Category) => {
+    if (cat.name) return cat.name;
     switch (cat.id) {
       case CategoryType.PREVIOUS_ORDERS:
         return t('cat_previous_orders');
@@ -58,7 +82,6 @@ const CategoryBar: React.FC<CategoryBarProps> = ({ selected, onSelect, categorie
 
   useEffect(() => {
     if (scrollRef.current) {
-      // Find the active element using querySelector
       const activeEl = scrollRef.current.querySelector('[data-active="true"]');
       if (activeEl) {
         activeEl.scrollIntoView({
@@ -68,7 +91,7 @@ const CategoryBar: React.FC<CategoryBarProps> = ({ selected, onSelect, categorie
         });
       }
     }
-  }, [selected]);
+  }, [selected, categories.length]);
 
   const IndicatorIcon = isRTL ? ChevronLeft : ChevronRight;
   const indicatorPositionClass = isRTL ? 'left-2' : 'right-2';
@@ -120,7 +143,7 @@ const CategoryBar: React.FC<CategoryBarProps> = ({ selected, onSelect, categorie
                 key={cat.id}
                 data-active={active}
                 onClick={() => onSelect(cat.id)}
-                className={`flex flex-col items-center gap-1.5 shrink-0 min-w-[84px] pt-2 px-2 pb-2.5 rounded-[22px] transition-all duration-300 ${
+                className={`flex flex-col items-center gap-1.5 shrink-0 min-w-[84px] pt-2 px-2 pb-2.5 rounded-[22px] transition-all duration-300 cursor-pointer ${
                   active 
                     ? 'bg-primary text-white shadow-md shadow-primary/20 scale-102' 
                     : 'bg-white/80 dark:bg-black/30 text-muted dark:text-white/40 border border-gray-100/50 dark:border-white/5 hover:border-primary/20 hover:bg-white dark:hover:bg-black/40'
