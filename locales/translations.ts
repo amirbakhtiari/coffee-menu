@@ -170,6 +170,9 @@ export const translations = {
     table_available: 'آزاد',
     table_reserved: 'رزرو شده',
     btn_reserve_table: 'رزرو میز',
+    table_reserve_unavailable_title: 'امکان رزرو میز وجود ندارد',
+    table_reserve_unavailable_desc: 'در حال حاضر امکان رزرو آنلاین میز در کافه آرسیا وجود ندارد. می‌توانید سفارش خود را به صورت حضوری یا بیرون‌بر ثبت کنید.',
+    understood_btn: 'متوجه شدم',
 
     // حساب کاربری
     profile_title: 'حساب کاربری',
@@ -350,6 +353,9 @@ export const translations = {
     table_available: 'Available',
     table_reserved: 'Reserved',
     btn_reserve_table: 'Book Table',
+    table_reserve_unavailable_title: 'Table Reservation Unavailable',
+    table_reserve_unavailable_desc: 'Online table reservation is currently unavailable at Café Arsia. Please place your order in-person or for take-away.',
+    understood_btn: 'Got it',
 
     // Profile Page
     profile_title: 'My Profile',
@@ -530,6 +536,9 @@ export const translations = {
     table_available: 'Свободен',
     table_reserved: 'Занят',
     btn_reserve_table: 'Забронировать',
+    table_reserve_unavailable_title: 'Бронирование столиков недоступно',
+    table_reserve_unavailable_desc: 'Онлайн-бронирование столиков в Кафе Арсия временно недоступно. Вы можете оформить заказ на месте или навынос.',
+    understood_btn: 'Понятно',
 
     // Profile Page
     profile_title: 'Мой профиль',
@@ -710,6 +719,9 @@ export const translations = {
     table_available: '空闲可坐',
     table_reserved: '已预订',
     btn_reserve_table: '预订此桌',
+    table_reserve_unavailable_title: '暂不支持桌位预订',
+    table_reserve_unavailable_desc: '阿西亚咖啡暂不提供线上桌位预订服务，欢迎您直接到店点单或选择外带服务。',
+    understood_btn: '我知道了',
 
     // Profile Page
     profile_title: '个人中心',

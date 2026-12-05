@@ -218,7 +218,7 @@ const CafeInfo: React.FC = () => {
             {/* Embedded maps iframe inside frame */}
             <div className="h-44 relative rounded-[24px] overflow-hidden group border border-gray-50 dark:border-white/5">
               <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3238.5!2d50.9758073!3d35.8272254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsCBzdCI!5e0!3m2!1sen!2sir!4v1652361234567!5m2!1sen!2sir" 
+                src="https://maps.google.com/maps?q=35.8272254,50.9758073&hl=fa&z=16&output=embed" 
                 className="w-full h-full grayscale opacity-80 dark:opacity-60 dark:invert contrast-[1.1] transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-100 group-hover:dark:opacity-90"
                 style={{ border: 0 }} 
                 allowFullScreen={true} 
@@ -285,12 +285,12 @@ const CafeInfo: React.FC = () => {
               {t('app_name')} v1.0.1
             </span>
             <a 
-              href="https://arsia.coffee" 
+              href="https://abrkaffee.ir" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="text-[11px] font-extrabold text-primary hover:text-primary/80 transition-all flex items-center gap-0.5"
             >
-              <span>Powered by Cafe Arsia</span>
+              <span>Powered by abrkaffee.ir</span>
               <ArrowUpLeft size={10} className="stroke-[2.5]" />
             </a>
           </div>

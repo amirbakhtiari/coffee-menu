@@ -1,6 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Bell, LayoutGrid, Hash, ChevronLeft, Info, List, Globe } from 'lucide-react';
+import { LayoutGrid, Hash, Info, List } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import CategoryBar from '../components/CategoryBar';
@@ -9,23 +8,23 @@ import { useProducts } from '../hooks/api/useProductsApi';
 import { useCategories } from '../hooks/api/useCategoriesApi';
 import { CategoryType } from '../types';
 import PageTransition from '../components/PageTransition';
-import { useNotificationStore } from '../store/useNotificationStore';
 import { useSwipeGesture } from '../hooks/useSwipeGesture';
-import { useCafeStatus, useUpdateCafeOverride } from '../hooks/api/useCafeApi';
+import { useCafeStatus } from '../hooks/api/useCafeApi';
 import HaloDivider from '../components/HaloDivider';
 import { useTranslation } from '../store/useLanguageStore';
+import { TableUnavailableModal } from '../components/TableUnavailableModal';
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState<CategoryType>(CategoryType.DISCOUNTED);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [isPinned, setIsPinned] = useState(false);
+  const [isTableModalOpen, setIsTableModalOpen] = useState(false);
   
   const { data: cafeStatus } = useCafeStatus();
-  const updateCafeOverride = useUpdateCafeOverride();
   const isClosed = cafeStatus?.isClosed || false;
 
-  const { t, setLanguageModalOpen, langItem, isRTL } = useTranslation();
+  const { t, isRTL } = useTranslation();
 
   const getGreeting = () => {
     const hour = new Date().getHours();
@@ -137,7 +136,7 @@ const Home: React.FC = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               whileTap={{ scale: 0.96 }}
-              onClick={() => navigate('/tables')}
+              onClick={() => setIsTableModalOpen(true)}
               className="group flex items-center bg-gray-50 dark:bg-white/[0.05] hover:bg-gray-100/60 dark:hover:bg-white/[0.08] backdrop-blur-2xl rounded-[22px] p-1 border border-gray-100 dark:border-white/10 shadow-sm dark:shadow-2xl cursor-pointer active:scale-95 transition-all duration-200 min-w-0"
               title={t('table_badge_title')}
             >
@@ -158,17 +157,6 @@ const Home: React.FC = () => {
             </motion.div>
 
             <div className="relative shrink-0 flex items-center gap-1.5">
-               {/* دکمه تغییر زبان در کنار دکمه اطلاعات کافه */}
-               <button 
-                 type="button"
-                 onClick={() => setLanguageModalOpen(true)} 
-                 className="p-2 bg-gray-100 dark:bg-white/10 rounded-xl text-dark dark:text-white backdrop-blur-md border border-gray-200 dark:border-white/5 active:scale-90 transition-transform flex items-center gap-1 cursor-pointer"
-                 title={t('lang_modal_title')}
-               >
-                 <Globe size={18} />
-                 <span className="text-[11px] leading-none select-none">{langItem.flag}</span>
-               </button>
-
                <button 
                  type="button"
                  onClick={() => navigate('/cafe-info')} 
@@ -177,17 +165,6 @@ const Home: React.FC = () => {
                >
                  <Info size={18} />
                </button>
-               <div className="relative">
-                 <button 
-                   type="button"
-                   onClick={() => navigate('/messages')} 
-                   className="p-2 bg-gray-100 dark:bg-white/10 rounded-xl text-dark dark:text-white backdrop-blur-md border border-gray-200 dark:border-white/5 active:scale-90 transition-transform cursor-pointer"
-                   title={t('messages_title')}
-                 >
-                   <Bell size={18} />
-                 </button>
-                 <span className="absolute top-1.5 end-1.5 w-1.5 h-1.5 bg-primary rounded-full border border-white dark:border-dark"></span>
-               </div>
             </div>
           </div>
 
@@ -196,7 +173,7 @@ const Home: React.FC = () => {
             <p className="text-lg font-black leading-tight">{getGreeting()} {t('greeting_tagline')}</p>
           </div>
 
-          {/* نوار وضعیت تعاملی کافه با قابلیت ترجمه چندزبانه */}
+          {/* نوار وضعیت کافه */}
           <div className="relative z-10 flex items-center justify-between mt-0.5 pt-2 border-t border-gray-100/40 dark:border-white/5">
             <div className="flex items-center gap-2">
               <span className="relative flex h-2 w-2">
@@ -207,19 +184,6 @@ const Home: React.FC = () => {
                 {isClosed ? t('cafe_closed_status') : t('cafe_open_status')}
               </span>
             </div>
-
-            <button
-              onClick={() => {
-                updateCafeOverride.mutate(!isClosed);
-              }}
-              className={`text-[9px] font-black px-2.5 py-1.5 rounded-xl border transition-all cursor-pointer ${
-                isClosed
-                  ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20'
-                  : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20 hover:bg-amber-500/20'
-              }`}
-            >
-              {isClosed ? t('simulate_open') : t('simulate_closed')}
-            </button>
           </div>
         </div>
 
@@ -315,6 +279,11 @@ const Home: React.FC = () => {
           )}
         </div>
       </div>
+
+      <TableUnavailableModal 
+        isOpen={isTableModalOpen} 
+        onClose={() => setIsTableModalOpen(false)} 
+      />
     </PageTransition>
   );
 };
