@@ -42,7 +42,7 @@ export interface ApiProduct {
   description: string | null;
   category_ids: number[];
   image_url: string | null;
-  price: number | null;
+  price: { price: number | null } | number | null;
 }
 
 export interface ApiProductsResponse {

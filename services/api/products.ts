@@ -11,10 +11,25 @@ const resolveImageUrl = (imageUrl: string | null | undefined): string => {
   return `${API_BASE_URL}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
 };
 
+const extractPrice = (rawPrice: ApiProduct['price']): number | null => {
+  if (typeof rawPrice === 'number' && Number.isFinite(rawPrice)) {
+    return rawPrice;
+  }
+  if (
+    rawPrice !== null &&
+    typeof rawPrice === 'object' &&
+    typeof rawPrice.price === 'number' &&
+    Number.isFinite(rawPrice.price)
+  ) {
+    return rawPrice.price;
+  }
+  return null;
+};
+
 const mapApiProductToProduct = (item: ApiProduct): Product => {
   const categoryIds = Array.isArray(item.category_ids) ? item.category_ids : [];
   const primaryCategory = categoryIds.length > 0 ? String(categoryIds[0]) : '';
-  const price = typeof item.price === 'number' ? item.price : null;
+  const price = extractPrice(item.price);
 
   return {
     id: String(item.id),
