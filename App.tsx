@@ -146,6 +146,8 @@ const AnimatedRoutes = () => {
     <AnimatePresence mode="wait">
       <Routes location={location}>
         <Route path="/" element={<Home />} />
+        <Route path="/:tableNum/tables" element={<Home />} />
+        <Route path="/:tableNum" element={<Home />} />
         <Route path="/menu" element={<Navigate to="/" replace />} />
         <Route path="/messages" element={<Messages />} />
         <Route path="/product/:id" element={<ProductDetail />} />

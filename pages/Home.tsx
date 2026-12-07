@@ -1,6 +1,6 @@
 import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { LayoutGrid, Hash, Info, List } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import CategoryBar from '../components/CategoryBar';
 import ProductCard from '../components/ProductCard';
@@ -16,6 +16,18 @@ import SEO from '../components/SEO';
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
+  const { tableNum } = useParams<{ tableNum?: string }>();
+  
+  const activeTableNum = useMemo(() => {
+    if (tableNum && /^\d+$/.test(tableNum)) return tableNum;
+    if (typeof window !== 'undefined') {
+      const match = window.location.pathname.match(/^\/(\d+)(?:\/tables)?\/?$/);
+      if (match) return match[1];
+    }
+    return null;
+  }, [tableNum]);
+
+  const isTableActive = Boolean(activeTableNum);
   const [selectedCategory, setSelectedCategory] = useState<string>(() => {
     return sessionStorage.getItem('arsia_selected_category') || '';
   });
@@ -200,23 +212,33 @@ const Home: React.FC = () => {
             <motion.div 
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={() => setIsTableModalOpen(true)}
-              className="group flex items-center bg-gray-50 dark:bg-white/[0.05] hover:bg-gray-100/60 dark:hover:bg-white/[0.08] backdrop-blur-2xl rounded-[22px] p-1 border border-gray-100 dark:border-white/10 shadow-sm dark:shadow-2xl cursor-pointer active:scale-95 transition-all duration-200 min-w-0"
-              title={t('table_badge_title')}
+              whileTap={isTableActive ? { scale: 0.96 } : undefined}
+              onClick={() => {
+                if (isTableActive) {
+                  setIsTableModalOpen(true);
+                }
+              }}
+              className={`group flex items-center backdrop-blur-2xl rounded-[22px] p-1 border shadow-sm transition-all duration-200 min-w-0 ${
+                isTableActive 
+                  ? 'bg-gray-50 dark:bg-white/[0.05] hover:bg-gray-100/60 dark:hover:bg-white/[0.08] border-gray-100 dark:border-white/10 cursor-pointer active:scale-95' 
+                  : 'bg-gray-100/40 dark:bg-white/[0.02] border-gray-200/30 dark:border-white/5 opacity-50 cursor-default'
+              }`}
+              title={isTableActive ? t('table_badge_title') : 'میز (غیرفعال)'}
             >
               <div className="flex flex-col items-start px-3 min-w-0">
                 <span className="text-[7px] text-primary font-black uppercase tracking-[1px] mb-0.5 opacity-80 whitespace-nowrap">
-                  {t('table_badge_title')}
+                  {isTableActive ? t('table_badge_title') : 'وضعیت میز'}
                 </span>
                 <div className="flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse shrink-0"></span>
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isTableActive ? 'bg-green-500 animate-pulse' : 'bg-gray-400 dark:bg-white/30'}`}></span>
                   <span className="text-[11px] text-dark dark:text-white font-black truncate">
-                    {t('table_badge_val')}
+                    {isTableActive ? `میز ${activeTableNum}` : 'غیرفعال'}
                   </span>
                 </div>
               </div>
-              <div className="w-8 h-8 bg-gradient-to-br from-primary to-[#E89C6A] rounded-[16px] flex items-center justify-center text-white shadow-lg shadow-primary/20 group-hover:rotate-12 transition-transform duration-500 shrink-0">
+              <div className={`w-8 h-8 rounded-[16px] flex items-center justify-center text-white shadow-lg transition-transform duration-500 shrink-0 ${
+                isTableActive ? 'bg-gradient-to-br from-primary to-[#E89C6A] shadow-primary/20 group-hover:rotate-12' : 'bg-gray-400 dark:bg-white/25 shadow-none'
+              }`}>
                 <Hash size={14} strokeWidth={3} />
               </div>
             </motion.div>
