@@ -16,7 +16,9 @@ import SEO from '../components/SEO';
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
-  const [selectedCategory, setSelectedCategory] = useState<string>('');
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => {
+    return sessionStorage.getItem('arsia_selected_category') || '';
+  });
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [isPinned, setIsPinned] = useState(false);
   const [isTableModalOpen, setIsTableModalOpen] = useState(false);
@@ -35,6 +37,12 @@ const Home: React.FC = () => {
   };
 
   useEffect(() => {
+    const savedScroll = sessionStorage.getItem('arsia_scroll_y');
+    if (savedScroll) {
+      window.scrollTo(0, Number(savedScroll));
+      sessionStorage.removeItem('arsia_scroll_y');
+    }
+
     const handleScroll = () => {
       // Pin CategoryBar when header has scrolled out of view (~100px)
       if (window.scrollY > 100) {
@@ -42,6 +50,7 @@ const Home: React.FC = () => {
       } else {
         setIsPinned(false);
       }
+      sessionStorage.setItem('arsia_scroll_y', String(window.scrollY));
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -53,20 +62,15 @@ const Home: React.FC = () => {
   const { data: categories = [], isLoading: categoriesLoading } = useCategories();
 
   useEffect(() => {
-    if (categories.length > 0 && (!selectedCategory || !categories.some(c => c.id === selectedCategory))) {
-      setSelectedCategory(categories[0].id);
+    if (categories.length > 0) {
+      const savedCategory = sessionStorage.getItem('arsia_selected_category');
+      if (savedCategory && categories.some(c => c.id === savedCategory)) {
+        setSelectedCategory(savedCategory);
+      } else if (!selectedCategory || !categories.some(c => c.id === selectedCategory)) {
+        setSelectedCategory(categories[0].id);
+      }
     }
-  }, [categories, selectedCategory]);
-
-  // Scroll to safety boundary when category changes
-  useEffect(() => {
-    if (!selectedCategory) return;
-    if (window.scrollY > 100) {
-      window.scrollTo(0, 100);
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [selectedCategory]);
+  }, [categories]);
 
   // Swipe to change categories in RTL vs LTR
   const handleSwipeLeft = () => {
@@ -261,7 +265,11 @@ const Home: React.FC = () => {
           }`}>
             <CategoryBar 
               selected={selectedCategory} 
-              onSelect={setSelectedCategory} 
+              onSelect={(catId) => {
+                setSelectedCategory(catId);
+                sessionStorage.setItem('arsia_selected_category', catId);
+                window.scrollTo(0, 0);
+              }} 
               categories={categories} 
               loading={categoriesLoading} 
             />
