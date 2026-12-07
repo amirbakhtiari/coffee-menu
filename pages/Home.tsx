@@ -28,6 +28,13 @@ const Home: React.FC = () => {
   }, [tableNum]);
 
   const isTableActive = Boolean(activeTableNum);
+
+  useEffect(() => {
+    if (activeTableNum) {
+      sessionStorage.setItem('arsia_table_number', activeTableNum);
+    }
+  }, [activeTableNum]);
+
   const [selectedCategory, setSelectedCategory] = useState<string>(() => {
     return sessionStorage.getItem('arsia_selected_category') || '';
   });

@@ -14,6 +14,20 @@ const generateUUID = () => {
   return '550e8400-e29b-41d4-a716-446655440000';
 };
 
+const getTableId = (): number => {
+  if (typeof window !== 'undefined') {
+    const match = window.location.pathname.match(/^\/(\d+)(?:\/tables)?\/?$/);
+    if (match) {
+      return Number(match[1]);
+    }
+    const stored = sessionStorage.getItem('arsia_table_number');
+    if (stored && /^\d+$/.test(stored)) {
+      return Number(stored);
+    }
+  }
+  return 12;
+};
+
 const OfflinePayment: React.FC = () => {
   const navigate = useNavigate();
   const { items, clearCart } = useCartStore();
@@ -25,12 +39,13 @@ const OfflinePayment: React.FC = () => {
   const handleFinalConfirm = async (customerName: string, customerPhone: string) => {
     setLoading(true);
     try {
+      const tableId = getTableId();
       const payload = {
         idempotency_key: generateUUID(),
-        table_id: 12,
+        table_id: tableId,
         customer_name: customerName,
         customer_phone: customerPhone,
-        customer_note: 'سفارش برای سرو در میز ۱۲',
+        customer_note: `سفارش برای سرو در میز ${tableId}`,
         items: items.map(item => ({
           product_id: Number(item.id) || 1,
           quantity: item.quantity,
